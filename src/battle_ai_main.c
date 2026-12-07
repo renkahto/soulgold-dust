@@ -2249,6 +2249,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-20);
         break;
     case EFFECT_TRICK:
+        {
             bool32 trickcheck = FALSE;
             for (i = 0; i < MAX_MON_ITEMS; i++)
             {
@@ -2266,6 +2267,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 
             if (!trickcheck)
                 ADJUST_SCORE(-10);
+        }
     case EFFECT_KNOCK_OFF:
     case EFFECT_CORROSIVE_GAS:
         if (AI_BATTLER_HAS_TRAIT(battlerDef, ABILITY_STICKY_HOLD))

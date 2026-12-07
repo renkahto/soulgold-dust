@@ -6077,7 +6077,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             effect++;
         }
         break;
-    case ABILITYEFFECT_MOVE_END_FOES_FAINTED:
+    case ABILITYEFFECT_MOVE_END_FOES_FAINTED: ;
         enum Stat stat = STAT_ATK;
         u32 numMonsFainted = 0;
         STORE_BATTLER_TRAITS(battler);
@@ -8294,7 +8294,7 @@ static inline u32 CalcMoveBasePower(struct BattleContext *ctx)
                 basePower = sTrumpCardPowerTable[gBattleMons[battlerAtk].pp[i]];
         }
         break;
-    case EFFECT_ACROBATICS:
+    case EFFECT_ACROBATICS: ;
         // For Multi Items, increase power in stages based on number of held items
         u8 occupiedSlots = MAX_MON_ITEMS;
 

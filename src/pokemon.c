@@ -4295,7 +4295,7 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
     u32 removeBagItemCount = 0;
     u32 evolutionTracker = GetMonData(mon, MON_DATA_EVOLUTION_TRACKER, 0);
     u32 partnerSpecies;
-    u8 slot;
+    u8 slot = 0;
 
     if (tradePartner != NULL)
     {
