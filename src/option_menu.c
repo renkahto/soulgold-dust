@@ -190,6 +190,7 @@ static void Lighting_DrawChoices(u8 selection);
 static u8 FastMegas_ProcessInput(u8 selection);
 static void FastMegas_DrawChoices(u8 selection);
 static void ShinyRate_DrawChoices(u8 selection);
+static u8 ShinyRate_ProcessInput(u8 selection);
 static u8 FastWeather_ProcessInput(u8 selection);
 static void FastWeather_DrawChoices(u8 selection);
 static u8 SurfMusic_ProcessInput(u8 selection);
@@ -264,7 +265,21 @@ static const u8 *const sShinyRateLabels[SHINY_RATE_COUNT] = {
         [SHINY_RATE_256] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/256>"),
         [SHINY_RATE_512] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/512>"),
         [SHINY_RATE_1024] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/1024>"),
+        [SHINY_RATE_128] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/128>"),
+        [SHINY_RATE_64] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/64>"),
+        [SHINY_RATE_32] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/32>"),
+        [SHINY_RATE_16] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/16>"),
+        [SHINY_RATE_8] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/8>"),
+        [SHINY_RATE_4] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/4>"),
+        [SHINY_RATE_2] = COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}<1/2>"),
     };
+
+// Order the options appear in when pressing left/right (most common -> rarest)
+static const u8 sShinyRateOrder[] = {
+    SHINY_RATE_2, SHINY_RATE_4, SHINY_RATE_8, SHINY_RATE_16,
+    SHINY_RATE_32, SHINY_RATE_64, SHINY_RATE_128,
+    SHINY_RATE_256, SHINY_RATE_512, SHINY_RATE_1024,
+};
 
 static const u8 gText_FastMegasOn[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}On");
 static const u8 gText_FastMegasOff[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Off");
@@ -924,16 +939,7 @@ static void ProcessOptionInput(u8 taskId)
         FastMegas_DrawChoices(sFollowerMega);
         break;
     case OPTION_MENU_PG3_START + MENUITEM_SHINY_RATE:
-        if (JOY_NEW(DPAD_RIGHT))
-        {
-            sShinyRate = sShinyRate == SHINY_RATE_1024 ? SHINY_RATE_256 : sShinyRate + 1;
-            sArrowPressed = TRUE;
-        }
-        else if (JOY_NEW(DPAD_LEFT))
-        {
-            sShinyRate = sShinyRate == SHINY_RATE_256 ? SHINY_RATE_1024 : sShinyRate - 1;
-            sArrowPressed = TRUE;
-        }
+        sShinyRate = ShinyRate_ProcessInput(sShinyRate);
         ShinyRate_DrawChoices(sShinyRate);
         break;
     case OPTION_MENU_PG3_START + MENUITEM_FAST_MEGAS:
@@ -2207,6 +2213,27 @@ static void DrawBgWindowFrames(void)
     FillBgTilemapBufferRect(1, TILE_BOT_CORNER_R, 28, 19,  1,  1,  7);
 
     CopyBgTilemapBufferToVram(1);
+}
+
+static u8 ShinyRate_ProcessInput(u8 selection)
+{
+    u32 count = ARRAY_COUNT(sShinyRateOrder);
+    u32 pos;
+
+    for (pos = 0; pos < count - 1 && sShinyRateOrder[pos] != selection; pos++)
+        ;
+
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        pos = (pos + 1) % count;
+        sArrowPressed = TRUE;
+    }
+    else if (JOY_NEW(DPAD_LEFT))
+    {
+        pos = (pos == 0) ? count - 1 : pos - 1;
+        sArrowPressed = TRUE;
+    }
+    return sShinyRateOrder[pos];
 }
 
 static void ShinyRate_DrawChoices(u8 selection)

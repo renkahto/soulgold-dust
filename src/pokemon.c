@@ -1057,6 +1057,13 @@ u32 GetShinyGenerationOdds(void)
     case SHINY_RATE_256: return 256;
     case SHINY_RATE_512: return 128;
     case SHINY_RATE_1024: return 64;
+    case SHINY_RATE_128: return 512;
+    case SHINY_RATE_64: return 1024;
+    case SHINY_RATE_32: return 2048;
+    case SHINY_RATE_16: return 4096;
+    case SHINY_RATE_8: return 8192;
+    case SHINY_RATE_4: return 16384;
+    case SHINY_RATE_2: return 32768;
     default: return 256;
     }
 }

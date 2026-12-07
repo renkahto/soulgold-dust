@@ -110,6 +110,13 @@ enum ShinyRateOption
     SHINY_RATE_256 = 1,
     SHINY_RATE_512 = 2,
     SHINY_RATE_1024 = 3,
+    SHINY_RATE_128 = 4,
+    SHINY_RATE_64 = 5,
+    SHINY_RATE_32 = 6,
+    SHINY_RATE_16 = 7,
+    SHINY_RATE_8 = 8,
+    SHINY_RATE_4 = 9,
+    SHINY_RATE_2 = 10,
     SHINY_RATE_COUNT,
 };
 
