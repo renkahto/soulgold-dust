@@ -11783,7 +11783,7 @@ static void SetBallThrowShakes(enum Item ballItem)
     gBattleSpritesDataPtr->animationData->criticalCaptureSuccess = FALSE;
 
     // Master Ball check occurs before critical capture check
-    if (odds == CAPTURE_GUARANTEED || IsVictoryCatchGuaranteed())
+    if (odds == CAPTURE_GUARANTEED || IsVictoryCatchGuaranteed() || FlagGet(FLAG_GUARANTEED_CATCH))
     {
         FinalizeCapture();
         return;
