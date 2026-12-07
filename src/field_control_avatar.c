@@ -201,7 +201,7 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
     SetDirectionFromHeldKeys(heldKeys);
     input->dpadDirection = sCurrentDirection;
 
-    if (DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU)
+    if (DEBUG_OVERWORLD_MENU && !DEBUG_OVERWORLD_IN_MENU && FlagGet(FLAG_DEBUG_MENU_ENABLED))
     {
         if ((heldKeys & DEBUG_OVERWORLD_HELD_KEYS) && input->DEBUG_OVERWORLD_TRIGGER_EVENT)
         {

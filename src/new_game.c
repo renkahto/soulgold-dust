@@ -87,6 +87,7 @@ struct NewGameOptions
     bool8 battleLighting;
     bool8 fastHMs;
     bool8 guaranteedCatch;
+    bool8 debugMenu;
 };
 
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
@@ -153,6 +154,7 @@ static void SetDefaultOptions(void)
     VarSet(VAR_SHINY_RATE, SHINY_RATE_256);
     FlagClear(FLAG_FAST_HMS);
     FlagClear(FLAG_GUARANTEED_CATCH);
+    FlagClear(FLAG_DEBUG_MENU_ENABLED);
     SetDefaultPartyMenuStyle();
                
 }
@@ -240,6 +242,7 @@ void NewGameInitData(void)
         .battleLighting = !FlagGet(FLAG_BATTLE_LIGHTING),
         .fastHMs = FlagGet(FLAG_FAST_HMS),
         .guaranteedCatch = FlagGet(FLAG_GUARANTEED_CATCH),
+        .debugMenu = FlagGet(FLAG_DEBUG_MENU_ENABLED),
     };
 
     if (options.overworldSpeed > OPTIONS_OVERWORLD_SPEED_4X)
@@ -334,6 +337,8 @@ void NewGameInitData(void)
         FlagSet(FLAG_FAST_HMS);
     if (options.guaranteedCatch)
         FlagSet(FLAG_GUARANTEED_CATCH);
+    if (options.debugMenu)
+        FlagSet(FLAG_DEBUG_MENU_ENABLED);
     VarSet(VAR_BATTLE_FACILITY_BGM, 0);
     ResetItemFlags();
     ResetDexNav();

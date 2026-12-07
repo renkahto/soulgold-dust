@@ -91,6 +91,7 @@ enum
     MENUITEM_FOLLOWER_MEGA,
     MENUITEM_SHINY_RATE,
     MENUITEM_GUARANTEED_CATCH,
+    MENUITEM_DEBUG_MENU,
     MENUITEM_COUNT_PG3,
 };
 
@@ -217,6 +218,7 @@ EWRAM_DATA static bool8 sFastMegas = FALSE;
 EWRAM_DATA static bool8 sFollowerMega = FALSE;
 EWRAM_DATA static u8 sShinyRate = 0;
 EWRAM_DATA static bool8 sGuaranteedCatch = 0;
+EWRAM_DATA static bool8 sDebugMenu = 0;
 EWRAM_DATA static bool8 sFastWeather = FALSE;
 EWRAM_DATA static bool8 sSurfMusic = FALSE;
 EWRAM_DATA static enum BattleMusicTheme sBattleMusicTheme = BATTLE_MUSIC_THEME_DEFAULT;
@@ -358,6 +360,7 @@ static const u8 *const sOptionMenuItemsNames_Pg3[MENUITEM_COUNT_PG3] =
     [MENUITEM_FOLLOWER_MEGA] = COMPOUND_STRING("Follower Mega"),
     [MENUITEM_SHINY_RATE] = COMPOUND_STRING("Shiny odds"),
     [MENUITEM_GUARANTEED_CATCH] = COMPOUND_STRING("100% catch"),
+    [MENUITEM_DEBUG_MENU] = COMPOUND_STRING("Debug menu"),
     [MENUITEM_FAST_MEGAS] = COMPOUND_STRING("Fast megas"),
     [MENUITEM_FAST_WEATHER] = COMPOUND_STRING("Fast weather"),
     [MENUITEM_FAST_HMS] = COMPOUND_STRING("Fast HMs"),
@@ -473,6 +476,9 @@ static const u8 *const sOptionMenuHelpTexts_Pg3[MENUITEM_COUNT_PG3] =
     [MENUITEM_GUARANTEED_CATCH] = COMPOUND_STRING(
         "On makes every Poké Ball catch\n"
         "wild Pokémon on the first throw."),
+    [MENUITEM_DEBUG_MENU] = COMPOUND_STRING(
+        "On lets you open the debug\n"
+        "menu with L + Start."),
     [MENUITEM_FAST_MEGAS] = COMPOUND_STRING(
         "On uses a near-instant Mega\n"
         "Evolution animation. Off plays\n"
@@ -593,6 +599,7 @@ static void ReadAllCurrentSettings(u8 taskId)
         sFollowerMega = IsFollowerMegaEnabled();
         sShinyRate = GetShinyRateOption();
         sGuaranteedCatch = FlagGet(FLAG_GUARANTEED_CATCH);
+        sDebugMenu = FlagGet(FLAG_DEBUG_MENU_ENABLED);
         sFastWeather = gSaveBlock2Ptr->optionsFastWeather;
         sFastHMs = FlagGet(FLAG_FAST_HMS);
         sSurfMusic = gSaveBlock2Ptr->optionsSurfMusic;
@@ -798,6 +805,9 @@ static void DrawOptionChoices(u8 taskId, u8 option)
     case OPTION_MENU_PG3_START + MENUITEM_GUARANTEED_CATCH:
         FastWeather_DrawChoices(sGuaranteedCatch);
         break;
+    case OPTION_MENU_PG3_START + MENUITEM_DEBUG_MENU:
+        FastWeather_DrawChoices(sDebugMenu);
+        break;
     case OPTION_MENU_PG3_START + MENUITEM_FAST_MEGAS:
         FastMegas_DrawChoices(sFastMegas);
         break;
@@ -957,6 +967,12 @@ static void ProcessOptionInput(u8 taskId)
         sGuaranteedCatch = FastWeather_ProcessInput(sGuaranteedCatch);
         if (previousOption != sGuaranteedCatch)
             FastWeather_DrawChoices(sGuaranteedCatch);
+        break;
+    case OPTION_MENU_PG3_START + MENUITEM_DEBUG_MENU:
+        previousOption = sDebugMenu;
+        sDebugMenu = FastWeather_ProcessInput(sDebugMenu);
+        if (previousOption != sDebugMenu)
+            FastWeather_DrawChoices(sDebugMenu);
         break;
     case OPTION_MENU_PG3_START + MENUITEM_FAST_MEGAS:
         previousOption = sFastMegas;
@@ -1152,6 +1168,10 @@ static void SaveCurrentSettings(u8 taskId)
         FlagSet(FLAG_GUARANTEED_CATCH);
     else
         FlagClear(FLAG_GUARANTEED_CATCH);
+    if (sDebugMenu)
+        FlagSet(FLAG_DEBUG_MENU_ENABLED);
+    else
+        FlagClear(FLAG_DEBUG_MENU_ENABLED);
     gSaveBlock2Ptr->optionsFastWeather = sFastWeather;
     if (sFastHMs)
         FlagSet(FLAG_FAST_HMS);
